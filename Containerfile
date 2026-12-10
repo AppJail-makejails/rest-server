@@ -32,6 +32,6 @@ COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
 VOLUME ["/data"]
-EXPOSE 8080
+EXPOSE 8000
 
 CMD ["/entrypoint.sh"]
