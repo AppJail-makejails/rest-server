@@ -1,0 +1,50 @@
+services:
+  rest-server:
+    image: ghcr.io/appjail-makejails/rest-server:15.1
+    restart: unless-stopped
+    ports:
+      - 8000:8000/tcp
+    volumes:
+      - /containers/rest-server/data:/data
+    environment:
+      DATA_DIRECTORY: /data
+      DISABLE_AUTHENTICATION: ""
+      OPTIONS: ""
+      PASSWORD_FILE: /data/.htpasswd
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: rest-server
+  description: 'Rest Server is a high performance HTTP server that implements restic''s REST backend API. It provides secure and efficient way to backup data remotely, using restic backup client via the rest: URL.'
+  category: Storage & Backup
+  upstream_url: https://github.com/restic/rest-server
+  web_url: https://restic.net
+  appjail: true
+  docs:
+    ports:
+      "8000": Web UI
+    volumes:
+      /data:
+        desc: Backups and htpasswd file
+        level: primary
+    env:
+      DATA_DIRECTORY:
+        desc: Data volume location.
+      DISABLE_AUTHENTICATION:
+        desc: By default, the image uses authentication. To turn it off, set this environment variable to any value.
+        optional: true
+      OPTIONS:
+        desc: You can set this environment variable to any extra flags you'd like to pass to rest-server.
+        optional: true
+      PASSWORD_FILE:
+        desc: By default, the image loads the `.htpasswd` file from the persistent data volume (i.e. from `/data/.htpasswd`). To change the location of this file, set the environment variable `PASSWORD_FILE` to the path of the `.htpasswd` file. Please note that this path must be accessible from inside the container and should be persisted. This is normally done by `nullfs(4)`-mounting a path into the container or with another appjail volume.
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced
