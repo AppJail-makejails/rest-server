@@ -1,6 +1,6 @@
 services:
   rest-server:
-    image: ghcr.io/appjail-makejails/rest-server:15.1
+    image: ghcr.io/appjail-makejails/rest-server:15.2
     restart: unless-stopped
     ports:
       - 8000:8000/tcp
